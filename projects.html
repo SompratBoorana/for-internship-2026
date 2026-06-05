@@ -4,79 +4,282 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Projects - Somprat</title>
-    <link rel="stylesheet" href="style.css"> 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #FEE8E8;
+            min-height: 100vh;
+        }
+
+        /* ── Top Navigation ── */
+        .topbar {
+            background-color: #FDDADA;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #F9C3C3;
+        }
+
+        .topbar-left {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .topbar-right a.nav-link {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .topbar-right a.nav-link:hover {
+            color: #111;
+        }
+
+        .btn-home {
+            background: #ffffff;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+            color: #333;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-home:hover {
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+            color: #111;
+        }
+
+        /* ── Grid ── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+            max-width: 1080px;
+            margin: 40px auto;
+            padding: 0 24px 60px;
+        }
+
+        /* ── Card ── */
+        .project-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.11);
+        }
+
+        /* Card banner (colored header) */
+        .card-banner {
+            height: 148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            line-height: 1;
+        }
+
+        /* Color themes matching site palette */
+        .bg-peach   { background-color: #FFD4B5; }
+        .bg-mint    { background-color: #B5EAD7; }
+        .bg-lavender{ background-color: #C7CEEA; }
+        .bg-green   { background-color: #C8E8C3; }
+        .bg-sky     { background-color: #B3D6F5; }
+
+        /* Card body */
+        .card-body {
+            padding: 24px 26px 28px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.70;
+            margin-bottom: 18px;
+        }
+
+        /* Tags */
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            background: #F0F0F0;
+            color: #555;
+            padding: 5px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* CTA Button */
+        .btn-drive {
+            display: block;
+            background: #1a1a1a;
+            color: #ffffff;
+            text-align: center;
+            padding: 13px 16px;
+            border-radius: 13px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 0.02em;
+            transition: background 0.15s ease;
+        }
+
+        .btn-drive:hover {
+            background: #333;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 720px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px 40px;
+                margin: 24px auto;
+                gap: 20px;
+            }
+            .card-banner {
+                height: 120px;
+                font-size: 48px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <header style="text-align: center; padding: 40px;">
-        <h1>My Project Portfolio 📂</h1>
-        <p>Data Engineering & Web Development Showcases</p>
-        <a href="index.html" class="btn-project">← Back to Home</a>
-    </header>
+    <!-- Top Navigation -->
+    <nav class="topbar">
+        <div class="topbar-left">📁</div>
+        <div class="topbar-right">
+            <a href="#" class="nav-link">Showcases</a>
+            <a href="index.html" class="btn-home">Home</a>
+        </div>
+    </nav>
 
-    <main class="project-container">
-        
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+
+        <!-- ① AI Drug Name Recognition -->
         <div class="project-card">
-
-            <div class="card-img" style="background-color: #FFDAC1;">
-                <span style="font-size: 50px;">💊</span>
-            </div>
-            
-            <div class="card-content">
-                <h3>AI Drug Name Recognition</h3>
-                <p>An end-to-end Computer Vision pipeline that detects drug labels using YOLOv8 and extracts text using OCR technology for automated identification.</p>
-                
-                <div class="tech-stack">
-                    <span>YOLOv8</span> <span>OCR</span> <span>Python</span>
+            <div class="card-banner bg-peach">💊</div>
+            <div class="card-body">
+                <h2 class="card-title">AI Drug Name Recognition</h2>
+                <p class="card-desc">
+                    An end-to-end Computer Vision pipeline that detects
+                    drug labels using YOLOv8 and extracts text using OCR
+                    technology for automated identification.
+                </p>
+                <div class="tag-group">
+                    <span class="tag">YOLOv8</span>
+                    <span class="tag">OCR</span>
+                    <span class="tag">Python</span>
                 </div>
-                
-                <a href="https://drive.google.com/drive/folders/10nOBab1FWyHfeMkfp0bHPtYu0lWzaUFM?usp=share_link" target="_blank" class="btn-link">
-                    📂 View Project Files (Drive)
-                </a>
+                <a href="https://drive.google.com/drive/folders/10nOBab1FWyHfeMkfp0bHPtYu0lWzaUFM?usp=share_link" class="btn-drive">📁 View Project Files (Drive)</a>
             </div>
         </div>
 
+        <!-- ② NoSQL Snek Game -->
         <div class="project-card">
-
-            <div class="card-img" style="background-color: #B5EAD7;">
-                <span style="font-size: 50px;">🐍</span>
-            </div>
-
-            <div class="card-content">
-                <h3>NoSQL Project: Snek Game with Redis</h3>
-                <p>A database course project utilizing Redis (Key-Value Store) to handle real-time scoring and leaderboard for a Snake Game.</p>
-                
-                <div class="tech-stack">
-                    <span>Python</span> <span>Redis</span> <span>NoSQL</span>
+            <div class="card-banner bg-mint">🐍</div>
+            <div class="card-body">
+                <h2 class="card-title">NoSQL Project: Snek Game with Redis</h2>
+                <p class="card-desc">
+                    A database course project utilizing Redis (Key-Value
+                    Store) to handle real-time scoring and leaderboard for
+                    a Snake Game.
+                </p>
+                <div class="tag-group">
+                    <span class="tag">Python</span>
+                    <span class="tag">Redis</span>
+                    <span class="tag">NoSQL</span>
                 </div>
-                
-                <a href="https://drive.google.com/drive/folders/1E9o1H7RZ8dt3MRlsPP68x6bSJH4EhEf7" target="_blank" class="btn-link">
-                    📂 View Project Files (Drive)
-                </a>
+                <a href="https://drive.google.com/drive/folders/1E9o1H7RZ8dt3MRlsPP68x6bSJH4EhEf7" class="btn-drive">📁 View Project Files (Drive)</a>
             </div>
         </div>
 
+        <!-- ③ ALGO Farm (NEW) -->
         <div class="project-card">
-
-            <div class="card-img" style="background-color: #C7CEEA;">
-                <span style="font-size: 50px;">📊</span>
-            </div>
-
-            <div class="card-content">
-                <h3>Statistical Analysis: OTA Price Comparison</h3>
-                <p>A comparative study of Beach Pool Villa prices across Agoda, Traveloka, and Trip.com using One-way ANOVA to test for significant pricing differences.</p>
-
-                <div class="tech-stack">
-                    <span>Statistics</span> <span>ANOVA</span> <span>Data Analysis</span>
+            <div class="card-banner bg-green">🌾</div>
+            <div class="card-body">
+                <h2 class="card-title">ALGO Farm — AI Disease Quiz Platform</h2>
+                <p class="card-desc">
+                    A full-stack AI web application integrating a Vision-Language
+                    Model (Gemini VLM) with gamified quiz learning for plant disease
+                    diagnosis. Features Redis leaderboard, role-based auth, SHA-256
+                    password hashing, and Docker Compose deployment. (DE462 AI Final)
+                </p>
+                <div class="tag-group">
+                    <span class="tag">Phaser.js</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Redis</span>
+                    <span class="tag">Gemini VLM</span>
+                    <span class="tag">SQLite</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">Python</span>
                 </div>
-
-                <a href="https://drive.google.com/drive/folders/1kVCIvYKh92SZHNxvzlsmLl4ScYxbEPPY?usp=share_link" target="_blank" class="btn-link">
-                    📂 View Project Files (Drive)
-                </a>
+                <a href="https://drive.google.com/drive/folders/1s8WiO4PxzKi1nG7YhRZw0t88f6fopcYU?usp=share_link" class="btn-drive">📁 View Project Files (Drive)</a>
             </div>
         </div>
 
-    </main>
+        <!-- ④ Mule Account Detection (NEW) -->
+        <div class="project-card">
+            <div class="card-banner bg-sky">🔍</div>
+            <div class="card-body">
+                <h2 class="card-title">Mule Account Detection</h2>
+                <p class="card-desc">
+                    A data analytics project detecting money mule accounts using
+                    Fan-in/Fan-out patterns and Layering Depth analysis across
+                    7,277 financial transactions. A rule-based risk scoring model
+                    achieved 100% Precision at threshold 70. (DE471 Final)
+                </p>
+                <div class="tag-group">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Tableau</span>
+                    <span class="tag">Data Analysis</span>
+                    <span class="tag">Rule-based ML</span>
+                    <span class="tag">FinTech</span>
+                </div>
+                <a href="https://drive.google.com/drive/folders/1RViYMUAYo22fx2iVYG3SlFxr5GWvH21R?usp=sharing" class="btn-drive">📁 View Project Files (Drive)</a>
+            </div>
+        </div>
+
+    </div><!-- /projects-grid -->
 
 </body>
 </html>
